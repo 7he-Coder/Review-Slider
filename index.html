@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testimonials | Reviews Card (Judge Me)</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+      }
+
+      body {
+        background-color: #ffffff;
+        padding: 4rem 0;
+      }
+
+      .section-testimonials {
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .section-wrapper {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .testimonial-heading {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.3;
+        margin-bottom: 3rem;
+        color: #1a1a1a;
+      }
+
+      .testimonial-heading strong {
+        font-weight: 600;
+      }
+
+      .testimonial-heading em {
+        font-style: normal;
+        font-weight: 500;
+      }
+
+      .google-text span {
+        letter-spacing: -2px;
+        font-weight: 500;
+      }
+
+      .testimonial-slider-container {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .testimonial-slider-wrapper {
+        display: flex;
+        gap: 1.5rem;
+        transition: transform 0.5s ease-in-out;
+        padding-bottom: 2rem;
+        will-change: transform;
+      }
+
+      .testimonial-slide {
+        flex: 0 0 350px;
+        background: #f5f5f5;
+        border-radius: 24px;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 220px;
+      }
+
+      .test--title {
+        font-size: 11px;
+        font-weight: 600;
+        color: #aaaaaa;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 0.5rem;
+      }
+
+      .test--text {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.6;
+        color: #1a1a1a;
+        margin-bottom: 1rem;
+        flex-grow: 1;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .testimonial-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: auto;
+      }
+
+      .test-auth-star {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .testimonial-avatar img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .testimonial-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .test-auth {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+
+      .quate {
+        font-size: 60px;
+        line-height: 1;
+        color: #1a1a1a;
+        font-family: Georgia, serif;
+        margin-bottom: -10px;
+      }
+      
+      .testimonial--star {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: -0.1rem;
+        margin-top: 0.5rem;
+      }
+      
+      .testimonial--star img {
+        width: 21px;
+        height: 21px;
+      }
+      
+      .testimonial--star img:nth-child(5) {
+        width: 18px;
+        height: 18px;
+        margin-bottom: 0.189rem;
+      }
+      
+      .testimonial-ratings {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-block: 0.5rem;
+      }
+      
+      .testimonial-rating-star {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: -0.2rem;
+        margin-top: 0.5rem;
+      }
+      
+      .testimonial-rating-star img {
+        width: 28px;
+        height: 28px;
+      }
+      
+      .testimonial-rating-star img:nth-child(5) {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 0.2rem;
+      }
+      
+      .testimonial-ratings-text {
+        font-size: 20px;
+      }
+
+      /* Dot Indicators */
+      .dots-container {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #d1d5db;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .dot.active {
+        background-color: #1a1a1a;
+        width: 24px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section-testimonials">
+      <section class="section-wrapper">
+        <div class="testimonial-heading">
+          <p>
+            Over <strong>2500+</strong> reviews on<br />
+            <em class="google-text" style="font-style: normal">
+              <span style="color: #4285f4">G</span>
+              <span style="color: #ea4335">o</span>
+              <span style="color: #fbbc05">o</span>
+              <span style="color: #4285f4">g</span>
+              <span style="color: #34a853">l</span>
+              <span style="color: #ea4335">e</span>
+            </em>
+            from our <em>clients</em>
+          </p>
+        </div>
+
+        <div class="testimonial-ratings">
+          <p class="testimonial-ratings-text"><strong>4.9 / 5.0</strong></p>
+          <div class="testimonial-rating">
+            <div class="testimonial-rating-star">
+              <img src="./img/1.svg" alt="rating-1" />
+              <img src="./img/2.svg" alt="rating-2" />
+              <img src="./img/3.svg" alt="rating-3" />
+              <img src="./img/4.svg" alt="rating-4" />
+              <img src="./img/star half.svg" alt="rating-5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slider-container">
+          <div class="testimonial-slider-wrapper" id="sliderTrack">
+            <!-- Original Slides -->
+            <div class="testimonial-slide">
+              <div>
+                <p class="test--title">Crop top</p>
+                <p class="test--text">
+                  The real gem is the integrated smartphone app with guided classes and body tracking features that help me stay motivated daily.
+                </p>
+              </div>
+              <div class="testimonial-bottom">
+                <div class="test-auth-star">
+                  <div class="testimonial-avatar">
+                    <img
+                      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face"
+                      alt="avatar"
+                    />
+                  </div>
+                  <div class="testimonial-info">
+                    <p class="test-auth">Sarah Johnson</p>
+                    <div class="testimonial-rating">
+                      <div class="testimonial--star">
+                        <img src="./img/1.svg" alt="rating-1" />
+                        <img src="./img/2.svg" alt="rating-2" />
+                        <img src="./img/3.svg" alt="rating-3" />
+                        <img src="./img/4.svg" alt="rating-4" />
+                        <img src="./img/star half.svg" alt="rating-5" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="quate">"</span>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <div>
+                <p class="test--title">Company Name</p>
+                <p class="test--text">
+                  Amazing product quality and fast shipping. The customer service team was incredibly helpful and responsive to all my questions immediately.
+                </p>
+              </div>
+              <div class="testimonial-bottom">
+                <div class="test-auth-star">
+                  <div class="testimonial-avatar">
+                    <img
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face"
+                      alt="avatar"
+                    />
+                  </div>
+                  <div class="testimonial-info">
+                    <p class="test-auth">Emma Wilson</p>
+                    <div class="testimonial-rating">
+                      <div class="testimonial--star">
+                        <img src="./img/1.svg" alt="rating-1" />
+                        <img src="./img/2.svg" alt="rating-2" />
+                        <img src="./img/3.svg" alt="rating-3" />
+                        <img src="./img/4.svg" alt="rating-4" />
+                        <img src="./img/star half.svg" alt="rating-5" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="quate">"</span>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <div>
+                <p class="test--title">The mug</p>
+                <p class="test--text">
+                  Best investment I've made this year. The results exceeded all my expectations completely and I'm very satisfied with everything delivered.
+                </p>
+              </div>
+              <div class="testimonial-bottom">
+                <div class="test-auth-star">
+                  <div class="testimonial-avatar">
+                    <img
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
+                      alt="avatar"
+                    />
+                  </div>
+                  <div class="testimonial-info">
+                    <p class="test-auth">Michael Chen</p>
+                    <div class="testimonial-rating">
+                      <div class="testimonial--star">
+                        <img src="./img/1.svg" alt="rating-1" />
+                        <img src="./img/2.svg" alt="rating-2" />
+                        <img src="./img/3.svg" alt="rating-3" />
+                        <img src="./img/4.svg" alt="rating-4" />
+                        <img src="./img/star half.svg" alt="rating-5" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="quate">"</span>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <div>
+                <p class="test--title">Tech Solutions</p>
+                <p class="test--text">
+                  Outstanding experience from start to finish. Five stars without hesitation for this amazing service and product quality that exceeded expectations.
+                </p>
+              </div>
+              <div class="testimonial-bottom">
+                <div class="test-auth-star">
+                  <div class="testimonial-avatar">
+                    <img
+                      src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face"
+                      alt="avatar"
+                    />
+                  </div>
+                  <div class="testimonial-info">
+                    <p class="test-auth">David Park</p>
+                    <div class="testimonial-rating">
+                      <div class="testimonial--star">
+                        <img src="./img/1.svg" alt="rating-1" />
+                        <img src="./img/2.svg" alt="rating-2" />
+                        <img src="./img/3.svg" alt="rating-3" />
+                        <img src="./img/4.svg" alt="rating-4" />
+                        <img src="./img/star half.svg" alt="rating-5" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="quate">"</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dots-container" id="dotsContainer"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const track = document.getElementById('sliderTrack');
+      const dotsContainer = document.getElementById('dotsContainer');
+      
+      // Clone slides for infinite loop
+      const originalSlides = Array.from(track.children);
+      const slideWidth = 350 + 24; // card width + gap
+      
+      // Clone first and last slides
+      originalSlides.forEach(slide => {
+        const cloneFirst = slide.cloneNode(true);
+        const cloneLast = slide.cloneNode(true);
+        track.appendChild(cloneFirst);
+        track.insertBefore(cloneLast, track.firstChild);
+      });
+      
+      const allSlides = document.querySelectorAll('.testimonial-slide');
+      const totalOriginalSlides = originalSlides.length;
+      let currentIndex = totalOriginalSlides; // Start at first original slide
+      let autoSlideInterval;
+      
+      // Set initial position
+      track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+      
+      // Create dots (only for original slides)
+      for (let i = 0; i < totalOriginalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i + totalOriginalSlides));
+        dotsContainer.appendChild(dot);
+      }
+      
+      const dots = document.querySelectorAll('.dot');
+      
+      function updateDots(index) {
+        const dotIndex = (index - totalOriginalSlides + totalOriginalSlides) % totalOriginalSlides;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === dotIndex);
+        });
+      }
+      
+      function goToSlide(index) {
+        currentIndex = index;
+        track.style.transition = 'transform 0.5s ease-in-out';
+        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        updateDots(currentIndex);
+      }
+      
+      function nextSlide() {
+        currentIndex++;
+        track.style.transition = 'transform 0.5s ease-in-out';
+        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        updateDots(currentIndex);
+        
+        // Check if we need to reset to beginning
+        if (currentIndex >= totalOriginalSlides * 2) {
+          setTimeout(() => {
+            track.style.transition = 'none';
+            currentIndex = totalOriginalSlides;
+            track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+          }, 500);
+        }
+      }
+      
+      function prevSlide() {
+        currentIndex--;
+        track.style.transition = 'transform 0.5s ease-in-out';
+        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        updateDots(currentIndex);
+        
+        // Check if we need to reset to end
+        if (currentIndex < totalOriginalSlides) {
+          setTimeout(() => {
+            track.style.transition = 'none';
+            currentIndex = totalOriginalSlides * 2 - 1;
+            track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+          }, 500);
+        }
+      }
+      
+      function startAutoSlide() {
+        autoSlideInterval = setInterval(nextSlide, 3000);
+      }
+      
+      function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+      }
+      
+      // Start auto-slide
+      startAutoSlide();
+      
+      // Pause on hover
+      track.addEventListener('mouseenter', stopAutoSlide);
+      track.addEventListener('mouseleave', startAutoSlide);
+      
+      // Handle transition end for infinite loop
+      track.addEventListener('transitionend', () => {
+        if (currentIndex >= totalOriginalSlides * 2) {
+          track.style.transition = 'none';
+          currentIndex = totalOriginalSlides;
+          track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        }
+        if (currentIndex < totalOriginalSlides) {
+          track.style.transition = 'none';
+          currentIndex = totalOriginalSlides * 2 - 1;
+          track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        }
+      });
+    </script>
+  </body>
+</html>
